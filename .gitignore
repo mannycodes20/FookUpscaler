@@ -1,0 +1,7 @@
+bin/
+obj/
+publish/
+*.user
+*.pdb
+.vs/
+FookUpscaler/.claude/

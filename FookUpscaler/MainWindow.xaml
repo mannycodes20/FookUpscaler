@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="FookUpscaler.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FOOK Upscaler" Height="680" Width="1060"
+        Background="#0F0F12"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize">
+    <Window.Resources>
+
+        <!-- ============ COLOR PALETTE: WARM OBSIDIAN ============ -->
+        <SolidColorBrush x:Key="BaseDeep" Color="#0F0F12"/>
+        <SolidColorBrush x:Key="BaseSurface" Color="#161619"/>
+        <SolidColorBrush x:Key="BaseElevated" Color="#1E1E22"/>
+        <SolidColorBrush x:Key="BaseFloat" Color="#28282E"/>
+        <SolidColorBrush x:Key="SidebarBg" Color="#111114"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#222228"/>
+        <SolidColorBrush x:Key="BorderMedium" Color="#2E2E36"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#D4A048"/>
+        <SolidColorBrush x:Key="AccentDarkBrush" Color="#B8882E"/>
+        <SolidColorBrush x:Key="AccentGlowBrush" Color="#D4A048"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#E8E8EC"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#8A8A96"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#55555F"/>
+        <SolidColorBrush x:Key="TextDim" Color="#3A3A42"/>
+        <SolidColorBrush x:Key="SuccessGreen" Color="#4ADE80"/>
+        <SolidColorBrush x:Key="CardBg" Color="#161619"/>
+        <SolidColorBrush x:Key="InputBg" Color="#161619"/>
+        <SolidColorBrush x:Key="BorderDim" Color="#222228"/>
+
+        <!-- ============ PRIMARY BUTTON (Gold accent) ============ -->
+        <Style x:Key="BtnStart" TargetType="Button">
+            <Setter Property="Foreground" Value="#0F0F12"/>
+            <Setter Property="Background" Value="#D4A048"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="10" Padding="20,0">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#D4A048" BlurRadius="16"
+                                                  ShadowDepth="0" Opacity="0.2"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#E0B058" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#D4A048" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#B8882E"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#28282E"/>
+                                <Setter Property="Foreground" Value="#55555F"/>
+                                <Setter TargetName="bd" Property="Effect" Value="{x:Null}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ SECONDARY BUTTON ============ -->
+        <Style x:Key="Btn3D" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8E8EC"/>
+            <Setter Property="Background" Value="#1E1E22"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="#2E2E36" BorderThickness="1"
+                                CornerRadius="8" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#28282E" Duration="0:0:0.15"/>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                            To="#3A3A42" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#1E1E22" Duration="0:0:0.2"/>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                            To="#2E2E36" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#161619"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#1E1E22"/>
+                                <Setter Property="Foreground" Value="#3A3A42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ CANCEL / DANGER BUTTON ============ -->
+        <Style x:Key="BtnCancel" TargetType="Button">
+            <Setter Property="Foreground" Value="#8A8A96"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="Transparent"
+                                BorderBrush="#2E2E36" BorderThickness="1"
+                                CornerRadius="8" Padding="16,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                            To="#F87171" Duration="0:0:0.15"/>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#F871711A" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                            To="#2E2E36" Duration="0:0:0.2"/>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#00000000" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#1E1E22"/>
+                                <Setter Property="Foreground" Value="#3A3A42"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ COMBOBOX ============ -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#161619"/>
+            <Setter Property="Foreground" Value="#E8E8EC"/>
+            <Setter Property="BorderBrush" Value="#222228"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="toggleBtn"
+                                          Background="#161619"
+                                          BorderBrush="#222228"
+                                          BorderThickness="1"
+                                          Foreground="#E8E8EC"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Focusable="False">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="tBd" Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                CornerRadius="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="32"/>
+                                                </Grid.ColumnDefinitions>
+                                                <ContentPresenter Grid.Column="0" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                                <Path Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="#55555F" StrokeThickness="1.5"
+                                                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="tBd" Property="BorderBrush" Value="#2E2E36"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="tBd" Property="BorderBrush" Value="#D4A04866"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="12,0,32,0"
+                                              VerticalAlignment="Center"
+                                              IsHitTestVisible="False"/>
+                            <Popup x:Name="PART_Popup"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Background="#1E1E22" BorderBrush="#2E2E36" BorderThickness="1" CornerRadius="8"
+                                        Margin="0,4,0,0" Padding="4">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#000000" BlurRadius="16"
+                                                          ShadowDepth="4" Opacity="0.3"/>
+                                    </Border.Effect>
+                                    <ScrollViewer MaxHeight="200">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#E8E8EC"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="itemBd" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="itemBd" Property="Background" Value="#28282E"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="itemBd" Property="Background" Value="#D4A04818"/>
+                                <Setter Property="Foreground" Value="#D4A048"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ TEXTBOX WITH FOCUS GLOW ============ -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#161619"/>
+            <Setter Property="Foreground" Value="#E8E8EC"/>
+            <Setter Property="BorderBrush" Value="#222228"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#D4A048"/>
+            <Setter Property="SelectionBrush" Value="#D4A04844"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#D4A04866"/>
+                                <Setter TargetName="bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#D4A048" BlurRadius="12"
+                                                          ShadowDepth="0" Opacity="0.15"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ SIDEBAR BUTTON ============ -->
+        <Style x:Key="SideBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="#8A8A96"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="8" Margin="10,2" Padding="12,10">
+                            <Grid>
+                                <Border x:Name="indicator" Width="3" HorizontalAlignment="Left" CornerRadius="2"
+                                        Background="Transparent" Margin="-4,3"/>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#1C1C20" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="bd"
+                                            Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#00000000" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ ACTIVE SIDEBAR BUTTON ============ -->
+        <Style x:Key="SideBtnActive" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8E8EC"/>
+            <Setter Property="Background" Value="#1A1A1E"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="#1A1A1E" CornerRadius="8" Margin="10,2" Padding="12,10">
+                            <Grid>
+                                <Border Width="3" HorizontalAlignment="Left" CornerRadius="2"
+                                        Background="#D4A048" Margin="-4,3">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#D4A048" BlurRadius="8"
+                                                          ShadowDepth="0" Opacity="0.4"/>
+                                    </Border.Effect>
+                                </Border>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ SECTION LABEL ============ -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#55555F"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- ============ PROGRESS BAR ============ -->
+        <Style x:Key="AccentProgress" TargetType="ProgressBar">
+            <Setter Property="Background" Value="#1E1E22"/>
+            <Setter Property="Foreground" Value="#D4A048"/>
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border CornerRadius="2" Background="{TemplateBinding Background}">
+                            <Border x:Name="PART_Track">
+                                <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#B8882E" Offset="0"/>
+                                            <GradientStop Color="#D4A048" Offset="0.7"/>
+                                            <GradientStop Color="#E8BC5A" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#D4A048" BlurRadius="8"
+                                                          ShadowDepth="0" Opacity="0.4"/>
+                                    </Border.Effect>
+                                </Border>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============ SCROLLBAR ============ -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== SIDEBAR ==================== -->
+        <Border Grid.Column="0" Background="#111114">
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="1,0" EndPoint="1,1">
+                    <GradientStop Color="#222228" Offset="0"/>
+                    <GradientStop Color="#D4A04833" Offset="0.5"/>
+                    <GradientStop Color="#222228" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            <Border.BorderThickness>0,0,1,0</Border.BorderThickness>
+
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,24,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="24,0,0,0">
+                        <TextBlock Text="FOOK" FontSize="28" FontWeight="Thin" Foreground="#E8E8EC"
+                                   FontFamily="Segoe UI"/>
+                        <Ellipse Width="6" Height="6" Fill="#D4A048" Margin="4,6,0,0" VerticalAlignment="Top">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#D4A048" BlurRadius="6" ShadowDepth="0" Opacity="0.5"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </StackPanel>
+                    <TextBlock Text="UPSCALER" FontSize="9" Foreground="#55555F" Margin="24,2,0,0"
+                               FontFamily="Segoe UI" FontWeight="SemiBold"/>
+                    <!-- Accent gradient line -->
+                    <Border Height="1" Margin="24,18,24,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#D4A04844" Offset="0"/>
+                                <GradientStop Color="#22222800" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </StackPanel>
+
+                <!-- GPU Info Card -->
+                <Border DockPanel.Dock="Top" Background="#161619" CornerRadius="10" Margin="14,16,14,4"
+                        BorderBrush="#222228" BorderThickness="1" Padding="14,12">
+                    <StackPanel>
+                        <TextBlock Text="SYSTEM" Foreground="#3A3A42" FontSize="9" FontWeight="SemiBold" Margin="0,0,0,8"
+                                   FontFamily="Segoe UI"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="&#x1F4BB;" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtGpuName" Text="Detecting GPU..." Foreground="#E8E8EC"
+                                       FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="155"
+                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="&#x2699;" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtGpuDriver" Text="..." Foreground="#55555F" FontSize="10"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="GpuStatusDot" Width="6" Height="6" Fill="#4ADE80" Margin="2,0,8,0" VerticalAlignment="Center">
+                                <Ellipse.Effect>
+                                    <DropShadowEffect Color="#4ADE80" BlurRadius="6" ShadowDepth="0" Opacity="0.5"/>
+                                </Ellipse.Effect>
+                            </Ellipse>
+                            <TextBlock x:Name="TxtGpuStatus" Text="Ready" Foreground="#4ADE80" FontSize="10.5"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Nav Buttons -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,14,0,0">
+                    <TextBlock Text="NAVIGATION" Foreground="#3A3A42" FontSize="9" FontWeight="SemiBold" Margin="26,0,0,10"
+                               FontFamily="Segoe UI"/>
+                    <Button x:Name="BtnMain" Height="40" Style="{StaticResource SideBtnActive}" Click="BtnMain_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x25B6;" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#D4A048"/>
+                            <TextBlock Text="Upscale" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnBatch" Height="40" Style="{StaticResource SideBtn}" Click="BtnBatch_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x2630;" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Batch Queue" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+<Button x:Name="BtnSettings" Height="40" Style="{StaticResource SideBtn}" Click="BtnSettings_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x2699;" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnLogs" Height="40" Style="{StaticResource SideBtn}" Click="BtnLogs_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x2263;" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Logs" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnInfo" Height="40" Style="{StaticResource SideBtn}" Click="BtnInfo_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#x24D8;" FontSize="12" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="About" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Version footer -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,16">
+                    <Border Height="1" Margin="24,0,24,10" Background="#222228"/>
+                    <TextBlock Text="v1.0.0" Foreground="#3A3A42" FontSize="9" Margin="24,0,0,0"/>
+                </StackPanel>
+
+                <!-- Spacer -->
+                <Border/>
+            </DockPanel>
+        </Border>
+
+        <!-- ==================== CONTENT AREA ==================== -->
+        <Grid Grid.Column="1">
+            <Grid.Background>
+                <RadialGradientBrush Center="0.3,0.2" RadiusX="0.8" RadiusY="0.8">
+                    <GradientStop Color="#1A1A1E" Offset="0"/>
+                    <GradientStop Color="#0F0F12" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
+
+            <!-- ===== MAIN / UPSCALE PAGE (Topaz-style layout) ===== -->
+            <Grid x:Name="PageMain" Visibility="Visible" Margin="28,18,28,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- ROW 0: Preview / Drop Zone area (fills available space) -->
+                <Border Grid.Row="0" Background="#111114" CornerRadius="12" BorderBrush="#222228" BorderThickness="1"
+                        ClipToBounds="True" Margin="0,0,0,12"
+                        AllowDrop="True" Drop="DropZone_Drop" DragOver="DropZone_DragOver">
+
+                    <Grid>
+                        <!-- Drop Zone (visible when no file loaded) -->
+                        <Border x:Name="DropZone" Visibility="Visible" Cursor="Hand"
+                                MouseLeftButtonDown="DropZone_Click">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#D4A04806" Offset="0"/>
+                                    <GradientStop Color="#111114" Offset="0.5"/>
+                                    <GradientStop Color="#D4A04806" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="56" Height="56" CornerRadius="28"
+                                        Background="#D4A04812" HorizontalAlignment="Center" Margin="0,0,0,16">
+                                    <TextBlock Text="&#x2B07;" FontSize="22" Foreground="#D4A048"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="#D4A048" BlurRadius="24"
+                                                          ShadowDepth="0" Opacity="0.12"/>
+                                    </Border.Effect>
+                                </Border>
+                                <TextBlock x:Name="DropText" HorizontalAlignment="Center" FontSize="15">
+                                    <Run Text="Drop video here" Foreground="#8A8A96"/>
+                                    <Run Text="  or  " Foreground="#55555F"/>
+                                    <Run Text="click to import" Foreground="#D4A048" FontWeight="Medium"/>
+                                </TextBlock>
+                                <TextBlock x:Name="DropSubText" Text="MP4  /  MKV  /  AVI  /  MOV  /  WebM"
+                                           Foreground="#3A3A42" FontSize="10.5"
+                                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Comparison / Preview area (visible after file loaded) -->
+                        <Grid x:Name="ComparisonGrid" Visibility="Collapsed"
+                              MouseMove="Comparison_MouseMove" SizeChanged="ComparisonGrid_SizeChanged"
+                              Background="Transparent" ClipToBounds="True" Cursor="Arrow">
+
+                            <!-- Original frame (bottom layer) -->
+                            <Image x:Name="ImgOriginal" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                            <!-- Upscaled frame (top layer, clipped by divider) -->
+                            <Image x:Name="ImgUpscaled" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Image.Clip>
+                                    <RectangleGeometry x:Name="UpscaledClip" Rect="0,0,0,0"/>
+                                </Image.Clip>
+                            </Image>
+
+                            <!-- Divider line -->
+                            <Canvas IsHitTestVisible="False">
+                                <Line x:Name="DividerLine" Y1="0" Y2="2000"
+                                      Stroke="#D4A048" StrokeThickness="2" X1="0" X2="0" Visibility="Collapsed">
+                                    <Line.Effect>
+                                        <DropShadowEffect Color="#D4A048" BlurRadius="6" ShadowDepth="0" Opacity="0.5"/>
+                                    </Line.Effect>
+                                </Line>
+                            </Canvas>
+
+                            <!-- Corner labels -->
+                            <Border Background="#0F0F12CC" CornerRadius="6" Padding="10,5" HorizontalAlignment="Left"
+                                    VerticalAlignment="Top" Margin="12" IsHitTestVisible="False">
+                                <TextBlock x:Name="LblOriginal" Text="ORIGINAL" Foreground="#8A8A96" FontSize="10" FontWeight="SemiBold"/>
+                            </Border>
+                            <Border x:Name="LblUpscaledBorder" Background="#0F0F12CC" CornerRadius="6" Padding="10,5" HorizontalAlignment="Right"
+                                    VerticalAlignment="Top" Margin="12" IsHitTestVisible="False" Visibility="Collapsed">
+                                <TextBlock Text="AI UPSCALED" Foreground="#D4A048" FontSize="10" FontWeight="SemiBold"/>
+                            </Border>
+
+                            <!-- Resolution badges -->
+                            <Border Background="#0F0F12CC" CornerRadius="6" Padding="8,4" HorizontalAlignment="Left"
+                                    VerticalAlignment="Bottom" Margin="12" IsHitTestVisible="False">
+                                <TextBlock x:Name="TxtOrigRes" Text="" Foreground="#55555F" FontSize="9" FontFamily="Cascadia Mono,Consolas"/>
+                            </Border>
+                            <Border x:Name="BadgeUpscaledRes" Background="#0F0F12CC" CornerRadius="6" Padding="8,4" HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom" Margin="12" IsHitTestVisible="False" Visibility="Collapsed">
+                                <TextBlock x:Name="TxtUpscaledRes" Text="" Foreground="#D4A048" FontSize="9" FontFamily="Cascadia Mono,Consolas"/>
+                            </Border>
+
+                            <!-- File info overlay (shown when file loaded but not yet upscaled) -->
+                            <Border x:Name="FileInfoOverlay" Background="#0F0F12AA" CornerRadius="8" Padding="14,10"
+                                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,12" IsHitTestVisible="False">
+                                <TextBlock x:Name="TxtFileInfo" Text="" Foreground="#8A8A96" FontSize="11"/>
+                            </Border>
+
+                            <!-- Click to re-pick overlay -->
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,60,0" IsHitTestVisible="True"
+                                    Background="#0F0F12CC" CornerRadius="6" Padding="10,5" Cursor="Hand"
+                                    MouseLeftButtonDown="DropZone_Click">
+                                <TextBlock Text="&#x1F4C1; Change File" Foreground="#8A8A96" FontSize="10"/>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- ROW 1: Options (compact) -->
+                <Grid Grid.Row="1" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1.5*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="SCALE" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbScale" Height="34">
+                            <ComboBoxItem Content="X4" IsSelected="True"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="3,0,3,0">
+                        <TextBlock Text="MODEL" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbModel" Height="34">
+                            <ComboBoxItem Content="realesr-animevideov3" IsSelected="True"/>
+                            <ComboBoxItem Content="realesrgan-x4plus"/>
+                            <ComboBoxItem Content="realesrgan-x4plus-anime"/>
+                            <ComboBoxItem Content="realesrnet-x4plus"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="3,0,3,0">
+                        <TextBlock Text="GPU" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbGpu" Height="34"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="5,0,0,0">
+                        <TextBlock Text="OUTPUT FOLDER" Style="{StaticResource SectionLabel}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtOutputPath" Grid.Column="0" Text="Same folder as input"
+                                     Foreground="#55555F" Margin="0,0,6,0" IsReadOnly="True" Padding="8,7"/>
+                            <Button Grid.Column="1" Content="Browse" Height="34" Style="{StaticResource Btn3D}" Click="BtnBrowseOutput_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ROW 2: Progress -->
+                <Grid Grid.Row="2" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar x:Name="ProgressBar" VerticalAlignment="Center"
+                                 Style="{StaticResource AccentProgress}" Value="0" Maximum="100"/>
+                    <TextBlock x:Name="ProgressPercent" Grid.Column="1" Text="0%" Foreground="#55555F"
+                               FontSize="12" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Center"
+                               FontFamily="Cascadia Mono,Consolas"/>
+                </Grid>
+
+                <!-- ROW 3: Action buttons + Status -->
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="StatusText" Grid.Column="0" Text="Ready" Foreground="#55555F" FontSize="11"
+                               VerticalAlignment="Center" Margin="0,0,14,0" MaxWidth="300" TextTrimming="CharacterEllipsis"/>
+
+                    <!-- Completion buttons (hidden until done) -->
+                    <Button x:Name="BtnPlayOutput" Grid.Column="1" Content="&#x25B6; Play" Height="38" Width="90"
+                            Style="{StaticResource Btn3D}" Click="BtnPlayOutput_Click" Visibility="Collapsed" Margin="0,0,6,0"/>
+                    <Button x:Name="BtnOpenFolder" Grid.Column="2" Content="&#x1F4C2; Folder" Height="38" Width="90"
+                            Style="{StaticResource Btn3D}" Click="BtnOpenFolder_Click" Visibility="Collapsed" Margin="0,0,6,0"/>
+
+                    <Button Grid.Column="3" x:Name="BtnCancel" Content="Cancel" Height="38" Width="90"
+                            Style="{StaticResource BtnCancel}" Click="BtnCancel_Click" IsEnabled="False" Margin="0,0,6,0"/>
+                    <Button Grid.Column="4" x:Name="BtnStart" Content="Start Upscale" Height="38" Width="140"
+                            Style="{StaticResource BtnStart}" Click="BtnStart_Click"/>
+                </Grid>
+            </Grid>
+
+            <!-- ===== LOGS PAGE ===== -->
+            <DockPanel x:Name="PageLogs" Visibility="Collapsed" Margin="36,26,36,26">
+                <TextBlock DockPanel.Dock="Top" Text="Logs" Foreground="#E8E8EC" FontSize="26" FontWeight="Light" Margin="0,0,0,4"
+                           FontFamily="Segoe UI"/>
+                <TextBlock DockPanel.Dock="Top" Text="Real-time processing output" Foreground="#55555F" FontSize="12" Margin="0,0,0,16"/>
+                <Button DockPanel.Dock="Bottom" Content="Clear Logs" Width="120" HorizontalAlignment="Left"
+                        Margin="0,12,0,0" Height="38" Style="{StaticResource Btn3D}" Click="BtnClearLogs_Click"/>
+                <Border Background="#111114" BorderBrush="#222228" BorderThickness="1" CornerRadius="10" Padding="14">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBox x:Name="LogBox" Background="Transparent" Foreground="#4ADE80"
+                                 FontFamily="Cascadia Mono,Consolas,Courier New" FontSize="11.5" BorderThickness="0"
+                                 IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    </ScrollViewer>
+                </Border>
+            </DockPanel>
+
+            <!-- ===== SETTINGS PAGE ===== -->
+            <StackPanel x:Name="PageSettings" Visibility="Collapsed" Margin="36,26,36,26">
+                <TextBlock Text="Settings" Foreground="#E8E8EC" FontSize="26" FontWeight="Light" Margin="0,0,0,4"
+                           FontFamily="Segoe UI"/>
+                <TextBlock Text="Configure executable paths and processing options" Foreground="#55555F" FontSize="12" Margin="0,0,0,22"/>
+
+                <!-- Path status indicator -->
+                <Border x:Name="PathStatusBanner" Background="#161619" CornerRadius="10" Padding="14,12" Margin="0,0,0,20"
+                        BorderBrush="#222228" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="PathStatusDot" Width="8" Height="8" Fill="#4ADE80" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#4ADE80" BlurRadius="6" ShadowDepth="0" Opacity="0.4"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <TextBlock x:Name="PathStatusText" Text="All executables detected automatically" Foreground="#8A8A96" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="REAL-ESRGAN EXECUTABLE" Style="{StaticResource SectionLabel}"/>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtEsrganPath" Grid.Column="0" Margin="0,0,8,0"/>
+                    <Button Grid.Column="1" Content="Browse" Height="38" Style="{StaticResource Btn3D}" Click="BtnBrowseEsrgan_Click"/>
+                </Grid>
+
+                <TextBlock Text="FFMPEG EXECUTABLE" Style="{StaticResource SectionLabel}"/>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtFfmpegPath" Grid.Column="0" Margin="0,0,8,0"/>
+                    <Button Grid.Column="1" Content="Browse" Height="38" Style="{StaticResource Btn3D}" Click="BtnBrowseFfmpeg_Click"/>
+                </Grid>
+
+                <Border Height="1" Margin="0,4,0,16" Background="#222228"/>
+                <TextBlock Text="Output Quality" Foreground="#E8E8EC" FontSize="16" FontWeight="Light" Margin="0,0,0,16"
+                           FontFamily="Segoe UI"/>
+
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="VIDEO CODEC" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbCodec" Height="38">
+                            <ComboBoxItem Content="H.264 (libx264)" Tag="libx264" IsSelected="True"/>
+                            <ComboBoxItem Content="H.265 (libx265)" Tag="libx265"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="QUALITY (CRF)" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbQuality" Height="38">
+                            <ComboBoxItem Content="Best (CRF 15)" Tag="15"/>
+                            <ComboBoxItem Content="High (CRF 18)" Tag="18" IsSelected="True"/>
+                            <ComboBoxItem Content="Medium (CRF 22)" Tag="22"/>
+                            <ComboBoxItem Content="Low (CRF 28)" Tag="28"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="TILE SIZE" Style="{StaticResource SectionLabel}"/>
+                        <ComboBox x:Name="CmbTileSize" Height="38">
+                            <ComboBoxItem Content="Auto (0)" Tag="0" IsSelected="True"/>
+                            <ComboBoxItem Content="128 (Low VRAM)" Tag="128"/>
+                            <ComboBoxItem Content="256" Tag="256"/>
+                            <ComboBoxItem Content="512" Tag="512"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Lower CRF = better quality but larger file. H.265 gives better quality at same file size."
+                           Foreground="#3A3A42" FontSize="10.5" Margin="0,0,0,22"/>
+
+                <Button Content="Save Settings" Width="150" HorizontalAlignment="Left" Height="40"
+                        Style="{StaticResource Btn3D}" Click="BtnSaveSettings_Click"/>
+            </StackPanel>
+
+            <!-- ===== INFO PAGE ===== -->
+            <StackPanel x:Name="PageInfo" Visibility="Collapsed" Margin="36,26,36,26">
+                <TextBlock Text="FOOK Upscaler" Foreground="#E8E8EC" FontSize="28" FontWeight="Thin"
+                           FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,22">
+                    <TextBlock Text="Version 1.0.0" Foreground="#D4A048" FontSize="12"/>
+                    <Ellipse Width="4" Height="4" Fill="#D4A048" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Border Height="1" Background="#222228" Margin="0,0,0,22"/>
+                <TextBlock TextWrapping="Wrap" Foreground="#8A8A96" FontSize="13" LineHeight="24"
+                           Text="AI-powered video upscaling using Real-ESRGAN. Upscales videos frame by frame using neural networks, then re-encodes with the original audio and subtitles preserved."/>
+                <TextBlock TextWrapping="Wrap" Foreground="#8A8A96" FontSize="13" Margin="0,16,0,0" LineHeight="24"
+                           Text="Supports multiple models including anime-optimized upscaling and general-purpose enhancement. Works with any Vulkan-capable GPU."/>
+                <Border Height="1" Background="#222228" Margin="0,22,0,22"/>
+                <TextBlock TextWrapping="Wrap" Foreground="#55555F" FontSize="12"
+                           Text="Designed and built by Emmanuel."/>
+            </StackPanel>
+
+            <!-- ===== BATCH PAGE ===== -->
+            <DockPanel x:Name="PageBatch" Visibility="Collapsed" Margin="36,26,36,26">
+                <TextBlock DockPanel.Dock="Top" Text="Batch Queue" Foreground="#E8E8EC" FontSize="26" FontWeight="Light" Margin="0,0,0,4"
+                           FontFamily="Segoe UI"/>
+                <TextBlock DockPanel.Dock="Top" Text="Add multiple videos to process one after another"
+                           Foreground="#55555F" FontSize="12" Margin="0,0,0,16"/>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="Add Videos"      Height="38" Width="130" Margin="0,0,10,0" Style="{StaticResource Btn3D}" Click="BtnBatchAdd_Click"/>
+                    <Button Content="Remove Selected" Height="38" Width="150" Margin="0,0,10,0" Style="{StaticResource Btn3D}" Click="BtnBatchRemove_Click"/>
+                    <Button Content="Clear All"       Height="38" Width="110" Style="{StaticResource Btn3D}" Click="BtnBatchClear_Click"/>
+                </StackPanel>
+                <Border Background="#111114" BorderBrush="#222228" BorderThickness="1" CornerRadius="10">
+                    <ListBox x:Name="BatchList" Background="Transparent" Foreground="#E8E8EC"
+                             BorderThickness="0" FontSize="12" SelectionMode="Extended" Padding="8"/>
+                </Border>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>

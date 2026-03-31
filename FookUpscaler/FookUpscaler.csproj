@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<Nullable>enable</Nullable>
+		<AssemblyName>FookUpscaler</AssemblyName>
+		<RootNamespace>FookUpscaler</RootNamespace>
+		<ApplicationIcon>fook.ico</ApplicationIcon>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="fook.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="fook.ico">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<PackageReference Include="System.Management" Version="8.0.0" />
+
+	</ItemGroup>
+
+</Project>
+
